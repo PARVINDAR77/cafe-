@@ -220,16 +220,31 @@
 
   function syncHeroRingGeometry() {
     if (!heroRing || !canvas || !heroSection) return;
-    if (window.innerWidth <= 768) {
-      heroRing.style.opacity = '0.28';
-      heroRing.style.left = '50%';
-      heroRing.style.top = '72%';
-      heroRing.style.width = '280px';
+    const vw = document.documentElement.clientWidth;
+
+    if (vw <= 1024) {
+      // On tablet & mobile, hero waffle is shifted left by -20.26% so it sits dead-center in lower band!
+      const cw = canvas.offsetWidth || 360;
+      const mobileHeroShiftX = -Math.round((HERO_WAFFLE_CX - 0.5) * cw);
+      const prevTransform = canvas.style.transform;
+      canvas.style.transform = `translate3d(${mobileHeroShiftX}px, 0, 0) scale(1.08)`;
+
+      const cRect = canvas.getBoundingClientRect();
+      const hRect = heroSection.getBoundingClientRect();
+      const scrollOffset = window.scrollY;
+      const ringCenterX = (cRect.left - hRect.left) + cRect.width * HERO_WAFFLE_CX;
+      const ringCenterY = (cRect.top - (hRect.top + scrollOffset)) + scrollOffset + cRect.height * HERO_WAFFLE_CY;
+      const ringSize = Math.round(cRect.width * HERO_WAFFLE_SPAN_W * 1.24);
+
+      canvas.style.transform = prevTransform;
+      heroRing.style.left = `${Math.round(ringCenterX)}px`;
+      heroRing.style.top = `${Math.round(ringCenterY)}px`;
+      heroRing.style.width = `${ringSize}px`;
+      heroRing.style.opacity = '0.78';
       return;
     }
 
     const prevTransform = canvas.style.transform;
-    const vw = document.documentElement.clientWidth;
     const heroScale = 1.32;
     const heroShiftX = Math.round(vw * 0.04);
     const heroShiftY = 10;
@@ -256,7 +271,7 @@
     const vh = window.innerHeight;
     const vw = document.documentElement.clientWidth;
 
-    if (vw > 768) {
+    if (vw > 1024) {
       let shiftX = 0;
       let shiftY = 0;
       let scale = 1;
@@ -310,7 +325,23 @@
         }
       }
     } else {
-      canvas.style.transform = '';
+      // Tablet & Mobile (<= 1024px): keep Hero waffle dead-center horizontally by compensating
+      // for frame_001's 70.26% X centroid, smoothly easing to 0 by Frame 20!
+      const cw = canvas.offsetWidth || 360;
+      const smoothHero = smoothstep(1 - currentFrameFloat / 20);
+      const mobileShiftX = -smoothHero * (HERO_WAFFLE_CX - 0.5) * cw;
+      const mobileScale = 1 + smoothHero * 0.08;
+      canvas.style.transform = `translate3d(${mobileShiftX.toFixed(1)}px, 0, 0) scale(${mobileScale.toFixed(3)})`;
+
+      // Reset any desktop inline parallax transforms cleanly on mobile/tablet
+      for (let i = 1; i < chapterMetrics.length; i++) {
+        const m = chapterMetrics[i];
+        if (m.bgEl && m.bgEl.style.transform) m.bgEl.style.transform = '';
+        if (m.copyEl) {
+          if (m.copyEl.style.transform) m.copyEl.style.transform = '';
+          if (m.copyEl.style.opacity) m.copyEl.style.opacity = '';
+        }
+      }
     }
 
     const footerTopInView = footerTopDoc - activeY;

@@ -795,3 +795,24 @@
   align-items: center;
   justify-content: space-between;
 }
+
+@media (max-width: 560px) {
+  .center-modal {
+    padding: 1.35rem;
+    border-radius: 18px;
+  }
+
+  .drawer-header,
+  .drawer-tabs,
+  .drawer-body,
+  .drawer-footer {
+    padding-inline: 1.15rem;
+  }
+
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 68px;
+    width: auto;
+  }
+}

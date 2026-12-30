@@ -438,75 +438,57 @@
 }
 
 /* ==========================================================================
-   Responsive Adjustments
+   Responsive Adjustments (Tablet <= 1024px & Mobile <= 640px)
    ========================================================================== */
 @media (max-width: 1024px) {
-  .chapter-inner {
-    grid-template-columns: 1fr;
-    align-content: start;
-    padding-top: 1rem;
-  }
-
-  .chapter-copy {
-    max-width: 520px;
-  }
-
-  .hero-ring-wrap {
-    width: 300px;
-    right: -40px;
-    top: 62%;
-    opacity: 0.55;
-  }
-
-  .crunch-card-wrap {
-    width: min(440px, 100%);
-    justify-self: start;
-    margin-top: 12rem;
-  }
-
-  .finale-header {
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
-  }
-
-  .finale-right {
-    justify-self: start;
-  }
-}
-
-@media (max-width: 768px) {
-  .chapter {
-    min-height: 100vh;
+  .chapter,
+  #hero.chapter {
+    min-height: 100svh;
     align-items: flex-start;
-    padding-top: calc(var(--nav-height) + 2rem);
-    padding-bottom: 46vh;
+    padding-top: calc(var(--nav-height) + 2.25rem);
+    padding-bottom: 48vh;
   }
 
   .chapter--compact {
-    min-height: 98vh;
-    padding-top: calc(var(--nav-height) + 2rem);
-    padding-bottom: 46vh;
-  }
-
-  .chapter--finale {
-    min-height: 112vh;
+    min-height: 100svh;
     padding-top: calc(var(--nav-height) + 2rem);
     padding-bottom: 48vh;
   }
 
-  .chapter-title--hero {
-    font-size: clamp(2.45rem, 11vw, 3.25rem);
-    margin-bottom: 1.1rem;
+  .chapter--finale {
+    min-height: 108svh;
+    padding-top: calc(var(--nav-height) + 2rem);
+    padding-bottom: 48vh;
   }
 
-  .chapter-title {
-    font-size: clamp(2.1rem, 9.5vw, 2.85rem);
-    margin-bottom: 0.85rem;
+  .chapter-inner {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 1.5rem;
   }
 
-  .chapter-desc {
-    font-size: 0.9rem;
-    margin-bottom: 1.25rem;
+  .chapter-copy {
+    max-width: 540px;
+  }
+
+  .chapter--obsidian .bg-media-right::after {
+    background: linear-gradient(180deg, #141414 0%, rgba(20, 20, 20, 0.88) 44%, rgba(20, 20, 20, 0.35) 100%);
+  }
+
+  .chapter--cocoa .bg-media-right {
+    width: 100%;
+    height: 75%;
+    top: auto;
+    bottom: 0;
+  }
+
+  .chapter--cocoa .bg-media-right::after {
+    background: linear-gradient(180deg, #462B1D 0%, rgba(70, 43, 29, 0.88) 42%, transparent 100%);
+  }
+
+  .vermilion-editorial {
+    width: 72%;
+    opacity: 0.28;
   }
 
   .crunch-card-wrap {
@@ -514,19 +496,83 @@
   }
 
   .finale-header {
-    gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+  }
+
+  .finale-right {
+    justify-self: start;
+  }
+
+  .hero-bottom-dots {
+    bottom: 1rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .chapter,
+  #hero.chapter,
+  .chapter--compact {
+    min-height: 100svh;
+    padding-top: calc(var(--nav-height) + 1.5rem);
+    padding-bottom: 45vh;
+  }
+
+  .chapter--finale {
+    min-height: 112svh;
+    padding-top: calc(var(--nav-height) + 1.5rem);
+    padding-bottom: 46vh;
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .chapter-title--hero {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+    margin-bottom: 1rem;
+  }
+
+  .chapter-title {
+    font-size: clamp(2rem, 9.2vw, 2.75rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .chapter-desc {
+    font-size: 0.88rem;
+    line-height: 1.52;
+    margin-bottom: 1.15rem;
+  }
+
+  .btn-pill {
+    padding: 0.72rem 1.4rem;
+    font-size: 0.84rem;
+  }
+
+  .finale-header {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .finale-subhead {
+    font-size: 1.22rem;
+    margin-bottom: 0.45rem;
   }
 
   .finale-right .chapter-desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    margin-bottom: 0.85rem;
+  }
+
+  .strip-inner {
+    gap: 0.95rem;
   }
 
   .medallion-row {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .medallion-line {
@@ -534,13 +580,25 @@
   }
 
   .medallion-btn {
-    width: 60px;
-    height: 60px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .medallion-readout h3 {
+    font-size: 1.05rem;
+  }
+
+  .medallion-readout p {
+    font-size: 0.83rem;
   }
 
   .vermilion-editorial {
     width: 85%;
-    opacity: 0.35;
+    opacity: 0.2;
+  }
+
+  .obsidian-sparkle {
+    display: none;
   }
 }
 
