@@ -1,0 +1,14 @@
+# Dependencies & dev-only build artifacts
+scripts/node_modules/
+node_modules/
+*.log
+
+# Reference video & intermediate sprite cutouts (not needed in repo or deploy)
+2cd46df4327c1ddf3f3b4f2f2b217202_720w.mp4
+assets/raw/
+assets/sprites/
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vercel/

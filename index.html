@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paji's Cafe — Artisanal Belgian Waffles &amp; Ice Cream</title>
+  <meta name="description" content="Experience Paji's Cafe: 24-hour fermented Belgian Liège waffles crowned with Madagascar vanilla bean ice cream, fresh ruby strawberries, warm 70% dark chocolate pour, and roasted Piedmont hazelnuts." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23F5F1E8'%3EP%3C/text%3E%3C/svg%3E" />
+
+  <!-- Preload first frame for instant LCP -->
+  <link rel="preload" as="image" href="assets/frames/frame_001.webp?v=3" type="image/webp" />
+
+  <!-- Editorial Serif + Clean Sans Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..600&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css?v=6" />
+  <link rel="stylesheet" href="css/layout.css?v=6" />
+  <link rel="stylesheet" href="css/sections.css?v=6" />
+  <link rel="stylesheet" href="css/modals.css?v=6" />
+</head>
+<body>
+  <!-- Subtle Top Preload Progress Hairline -->
+  <div id="preload-bar" class="preload-bar" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       Sticky Top Navigation Bar
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <a href="#hero" class="brand-wordmark" aria-label="Paji's Cafe Home">PAJI'S CAFE</a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#hero" class="is-active">Menu</a></li>
+            <li><a href="#cold-on-gold">Craft</a></li>
+            <li><a href="#bright-by-nature">Flavors</a></li>
+            <li><a href="#made-to-indulge">Story</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="nav-text-btn" data-open-auth="signin">Log in</button>
+        <button type="button" class="nav-pill-btn" data-open-auth="signup">Sign in</button>
+        <button type="button" class="nav-icon-btn" data-open-search aria-label="Search flavors and menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="nav-icon-btn" data-open-menu="all" aria-label="Open order bag and menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span id="bag-badge" class="bag-badge" aria-live="polite">0</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       Fixed 120-Frame Transparent WebP Scroll-Scrubbed Canvas Stage
+       ==================================================================== -->
+  <div class="waffle-stage-layer" aria-hidden="true">
+    <canvas id="waffle-stage" width="960" height="720"></canvas>
+  </div>
+
+  <!-- Right-Edge Vertical Scroll Progress Rail -->
+  <aside id="scroll-rail" class="scroll-rail" aria-label="Chapter progress">
+    <button type="button" class="rail-dot is-active" data-target="hero" aria-label="Paji's Cafe Hero"></button>
+    <button type="button" class="rail-dot" data-target="cold-on-gold" aria-label="Cold on Gold"></button>
+    <button type="button" class="rail-dot" data-target="bright-by-nature" aria-label="Bright by Nature"></button>
+    <button type="button" class="rail-dot" data-target="poured-to-finish" aria-label="Poured to Finish"></button>
+    <button type="button" class="rail-dot" data-target="crunch-on-top" aria-label="Crunch on Top"></button>
+    <button type="button" class="rail-dot" data-target="crafted-strip" aria-label="Crafted Ingredients"></button>
+    <button type="button" class="rail-dot" data-target="made-to-indulge" aria-label="Made to Indulge"></button>
+    <span class="rail-track" aria-hidden="true"></span>
+  </aside>
+
+  <!-- ====================================================================
+       7 Scroll-Choreographed Story Chapters
+       ==================================================================== -->
+  <main id="story-chapters">
+    <!-- SECTION 1 — BUILT ON THE GRID. (Warm Cream) -->
+    <section id="hero" class="chapter chapter--cream" data-chapter="0" data-theme="light">
+      <div id="hero-ring-wrap" class="hero-ring-wrap" aria-hidden="true">
+        <svg class="hero-ring-svg" viewBox="0 0 460 460">
+          <defs>
+            <path id="heroRingPath" d="M 230, 230 m -208, 0 a 208,208 0 1,1 416,0 a 208,208 0 1,1 -416,0" />
+          </defs>
+          <circle cx="230" cy="230" r="194" fill="none" stroke="rgba(20,20,20,0.2)" stroke-width="1" />
+          <text>
+            <textPath href="#heroRingPath" startOffset="12%">
+              BELGIAN LIÈGE CRAFT · CARAMELIZED PEARL SUGAR ·
+            </textPath>
+          </text>
+        </svg>
+      </div>
+
+      <div class="container chapter-inner">
+        <div class="chapter-copy">
+          <span class="eyebrow">Artisan Indulgence</span>
+          <h1 class="chapter-title chapter-title--hero">Built at<br />Paji&rsquo;s<br />Cafe.</h1>
+          <button type="button" class="btn-pill btn-pill--dark" data-open-menu="waffles">Explore Menu</button>
+        </div>
+      </div>
+
+      <div class="hero-bottom-dots" aria-hidden="true">
+        <span class="hero-dot is-active"></span>
+        <span class="hero-dot"></span>
+        <span class="hero-dot"></span>
+      </div>
+    </section>
+
+    <!-- SECTION 2 — COLD ON GOLD (Deep Obsidian) -->
+    <section id="cold-on-gold" class="chapter chapter--obsidian" data-chapter="1" data-theme="dark">
+      <div class="bg-media-right" aria-hidden="true">
+        <img src="assets/img/bg-dark-waffle.webp" alt="" loading="lazy" />
+      </div>
+      <svg class="obsidian-sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" />
+      </svg>
+
+      <div class="container chapter-inner">
+        <div class="chapter-copy">
+          <span class="eyebrow">Warm Meets Cold</span>
+          <h2 class="chapter-title">Cold on<br />Gold</h2>
+          <p class="chapter-desc">
+            A dense scoop of slow-churned Madagascar vanilla bean ice cream meets freshly pressed pearl-sugar warmth—creating an unmistakable contrast in every pocket.
+          </p>
+          <button type="button" class="btn-pill btn-pill--light" data-open-menu="scoops">Explore Flavors</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 — BRIGHT BY NATURE (Warm Cream + Editorial Vermilion Monogram) -->
+    <section id="bright-by-nature" class="chapter chapter--cream" data-chapter="2" data-theme="light">
+      <div class="vermilion-editorial" aria-hidden="true">
+        <span class="vermilion-glyph vermilion-glyph--primary">B</span>
+        <span class="vermilion-glyph vermilion-glyph--secondary">Y</span>
+      </div>
+
+      <div class="container chapter-inner">
+        <div class="chapter-copy">
+          <span class="eyebrow">Fresh Harvest</span>
+          <h2 class="chapter-title">Bright<br />by Nature</h2>
+          <p class="chapter-desc">
+            Sun-ripened ruby strawberries hand-sliced each morning bring crisp orchard brightness to balance rich sweet cream and caramelized dough.
+          </p>
+          <button type="button" class="btn-pill btn-pill--vermilion" data-open-menu="waffles">View Origins</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — POURED TO FINISH (Rich Belgian Cocoa) -->
+    <section id="poured-to-finish" class="chapter chapter--cocoa" data-chapter="3" data-theme="dark">
+      <div class="bg-media-right" aria-hidden="true">
+        <img src="assets/img/bg-chocolate-pour.webp" alt="" loading="lazy" />
+      </div>
+
+      <div class="container chapter-inner">
+        <div class="chapter-copy">
+          <span class="eyebrow">Warm · Velvet</span>
+          <h2 class="chapter-title">Poured to<br />Finish</h2>
+          <p class="chapter-desc">
+            Single-origin 70% Belgian dark couverture tempered to 42°C, poured live in a continuous glossy ribbon that drapes every scoop in velvet.
+          </p>
+          <button type="button" class="btn-pill btn-pill--light" data-open-menu="toppings">Craft Details</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — CRUNCH ON TOP (Warm Cream + Still-Life Card) -->
+    <section id="crunch-on-top" class="chapter chapter--cream" data-chapter="4" data-theme="light">
+      <div class="container chapter-inner">
+        <div class="chapter-copy">
+          <span class="eyebrow">Roasted Hazelnuts</span>
+          <h2 class="chapter-title">Crunch<br />on Top</h2>
+          <p class="chapter-desc">
+            Slow-roasted Italian Piedmont hazelnuts cracked fresh daily scatter over warm chocolate, adding toasted aroma and a crisp final bite.
+          </p>
+          <button type="button" class="btn-pill btn-pill--dark" data-open-menu="toppings">Explore Toppings</button>
+        </div>
+
+        <div class="crunch-card-wrap">
+          <img src="assets/img/card-toppings.webp" alt="Fresh sliced strawberries, roasted hazelnuts, and a spoon of melted dark chocolate" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 — CRAFTED INGREDIENT MEDALLION STRIP (Deep Charcoal) -->
+    <section id="crafted-strip" class="chapter chapter--charcoal chapter--compact" data-chapter="5" data-theme="dark">
+      <div class="container strip-inner">
+        <h2 class="strip-heading">Crafted</h2>
+
+        <div class="medallion-row">
+          <div class="medallion-line">
+            <span class="medallion-side-label">Single Origin</span>
+          </div>
+
+          <div class="medallion-picker" role="group" aria-label="Select signature ingredient">
+            <button type="button" class="medallion-btn" data-medallion="hazelnut" aria-label="Piedmont Hazelnut">
+              <img src="assets/img/medallion-hazelnut.webp" alt="Roasted Piedmont hazelnut" loading="lazy" />
+            </button>
+            <button type="button" class="medallion-btn is-active" data-medallion="cocoa" aria-label="70% Belgian Cocoa">
+              <img src="assets/img/medallion-cocoa.webp" alt="Tempered Belgian dark chocolate" loading="lazy" />
+            </button>
+            <button type="button" class="medallion-btn" data-medallion="vanilla" aria-label="Bourbon Vanilla">
+              <img src="assets/img/medallion-vanilla.webp" alt="Madagascar vanilla bean cream" loading="lazy" />
+            </button>
+          </div>
+
+          <div class="medallion-line">
+            <span class="medallion-side-label">Small Batch</span>
+          </div>
+        </div>
+
+        <div class="medallion-readout" aria-live="polite">
+          <h3 id="medallion-title">70% Belgian Cocoa · Antwerp, Belgium</h3>
+          <p id="medallion-desc">Single-origin dark couverture melted gently to 42°C so it glides glossy and sets into a delicate shell.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 — MADE TO INDULGE (Plated Finale) -->
+    <section id="made-to-indulge" class="chapter chapter--cream chapter--finale" data-chapter="6" data-theme="light">
+      <div class="container finale-header">
+        <div class="finale-left">
+          <span class="eyebrow">Crafted to Perfection</span>
+          <h2 class="chapter-title">Made to<br />Indulge</h2>
+          <div class="finale-cta-row">
+            <button type="button" class="btn-pill btn-pill--dark" data-open-menu="all">Order Now</button>
+          </div>
+        </div>
+
+        <div class="finale-right">
+          <span class="eyebrow">Signature Experience</span>
+          <h3 class="finale-subhead">Signature Indulgence</h3>
+          <p class="chapter-desc">
+            Every Paji&rsquo;s Cafe waffle is pressed fresh to order, layered at peak temperature, and plated in warm ceramic—made to be savored from the first crisp pocket to the last spoonful.
+          </p>
+          <button type="button" class="btn-pill btn-pill--outline-dark" data-open-stores>Find a Store</button>
+        </div>
+      </div>
+
+      <div class="hero-bottom-dots" aria-hidden="true">
+        <span class="hero-dot"></span>
+        <span class="hero-dot is-active"></span>
+        <span class="hero-dot"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       Footer
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-wordmark" style="color: var(--ink-light);">PAJI'S CAFE</span>
+          <p>Artisanal 24-hour fermented Belgian waffles, small-batch vanilla bean cream, and warm single-origin chocolate poured live.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Menu</h4>
+          <ul>
+            <li><button type="button" data-open-menu="waffles">Belgian Waffles</button></li>
+            <li><button type="button" data-open-menu="scoops">Small-Batch Scoops</button></li>
+            <li><button type="button" data-open-menu="toppings">Velvet Pours &amp; Crunch</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Houses</h4>
+          <ul>
+            <li><button type="button" data-open-stores>SoHo Flagship, NY</button></li>
+            <li><button type="button" data-open-stores>Covent Garden, London</button></li>
+            <li><button type="button" data-open-stores>Le Marais, Paris</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li><button type="button" data-open-auth="signin">Member Sign In</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Paji's Cafe. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Concierge Button -->
+  <button type="button" id="concierge-fab" class="concierge-fab" aria-label="Open Paji's Cafe tasting concierge">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <!-- Concierge Chat Popover -->
+  <section id="concierge-popover" class="concierge-popover" aria-label="Paji's Cafe Tasting Concierge">
+    <div class="concierge-head">
+      <h3>Paji's Cafe Concierge</h3>
+      <button type="button" id="close-concierge" class="close-btn" aria-label="Close concierge">✕</button>
+    </div>
+    <div id="concierge-messages" class="concierge-messages">
+      <div class="chat-bubble chat-bubble--bot">Welcome to Paji's Cafe. Ask about our signature waffles, allergens, or cafe locations.</div>
+    </div>
+    <div class="concierge-quick">
+      <button type="button" class="quick-chip" data-quick-prompt="Tell me about the signature menu">Signature Menu</button>
+      <button type="button" class="quick-chip" data-quick-prompt="What are your hours?">Hours</button>
+      <button type="button" class="quick-chip" data-quick-prompt="Any nut allergens?">Allergens</button>
+    </div>
+    <form id="concierge-form" class="concierge-form">
+      <input id="concierge-input" type="text" placeholder="Ask about flavors or stores..." autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Backdrop -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true"></div>
+
+  <!-- Slide-Over Menu & Bag Drawer -->
+  <aside id="menu-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title">
+    <div class="drawer-header">
+      <h2 id="menu-drawer-title">Paji's Cafe Menu</h2>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="filter-chip is-active" data-category="all">All</button>
+      <button type="button" class="filter-chip" data-category="waffles">Waffles</button>
+      <button type="button" class="filter-chip" data-category="scoops">Scoops</button>
+      <button type="button" class="filter-chip" data-category="toppings">Pours &amp; Crunch</button>
+    </div>
+    <div id="menu-list" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="bag-summary">
+        <strong id="bag-total">$0.00</strong>
+        <span id="bag-count">0 items in bag</span>
+      </div>
+      <button type="button" id="checkout-btn" class="btn-pill btn-pill--dark">Reserve Pickup</button>
+    </div>
+  </aside>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside id="mobile-nav-drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="drawer-header">
+      <span class="brand-wordmark">PAJI'S CAFE</span>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Close navigation">✕</button>
+    </div>
+    <div class="drawer-body" style="gap: 1.25rem; padding-top: 2rem;">
+      <a href="#hero" style="font-family:var(--font-serif);font-size:1.75rem;">Menu &amp; Hero</a>
+      <a href="#cold-on-gold" style="font-family:var(--font-serif);font-size:1.75rem;">Craft · Cold on Gold</a>
+      <a href="#bright-by-nature" style="font-family:var(--font-serif);font-size:1.75rem;">Flavors · Bright by Nature</a>
+      <a href="#poured-to-finish" style="font-family:var(--font-serif);font-size:1.75rem;">Poured to Finish</a>
+      <a href="#made-to-indulge" style="font-family:var(--font-serif);font-size:1.75rem;">Story · Made to Indulge</a>
+      <hr style="border:none;border-top:1px solid var(--border-dark);" />
+      <button type="button" class="btn-pill btn-pill--dark" data-open-menu="all">Open Full Menu</button>
+      <button type="button" class="btn-pill btn-pill--outline-dark" data-open-auth="signin">Sign In / Join</button>
+    </div>
+  </aside>
+
+  <!-- Search Modal -->
+  <section id="search-modal" class="center-modal center-modal--wide" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-head">
+      <div>
+        <span class="modal-eyebrow">Paji's Cafe</span>
+        <h2 id="search-modal-title">Search Flavors</h2>
+      </div>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Close search">✕</button>
+    </div>
+    <div class="search-input-wrap">
+      <svg class="search-leading-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input id="search-input" class="text-input search-field" type="text" placeholder="Search waffles, vanilla, dark chocolate, hazelnuts..." autocomplete="off" />
+      <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search" hidden>Clear</button>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </section>
+
+  <!-- Sign-In / Log-In Modal -->
+  <section id="auth-modal" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-head">
+      <div>
+        <span class="modal-eyebrow">Paji's Cafe Members</span>
+        <h2 id="auth-modal-title">Welcome back</h2>
+      </div>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Close sign in">✕</button>
+    </div>
+
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab is-active" data-auth-mode="signin">Log In</button>
+      <button type="button" class="auth-tab" data-auth-mode="signup">Create Account</button>
+    </div>
+
+    <div id="auth-status" class="form-status" role="status" aria-live="polite"></div>
+
+    <form id="auth-form" novalidate>
+      <div id="auth-name-group" class="field-group" hidden>
+        <label for="auth-name">Full Name</label>
+        <input id="auth-name" class="text-input" type="text" placeholder="Your name" autocomplete="name" />
+        <div id="auth-name-error" class="field-error"></div>
+      </div>
+
+      <div class="field-group">
+        <label for="auth-email">Email Address</label>
+        <input id="auth-email" class="text-input" type="email" placeholder="you@example.com" autocomplete="email" required />
+        <div id="auth-email-error" class="field-error"></div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label-row">
+          <label for="auth-password">Password</label>
+          <button type="button" id="forgot-password-btn" class="forgot-link">Forgot password?</button>
+        </div>
+        <div class="input-wrap">
+          <input id="auth-password" class="text-input" type="password" placeholder="Enter your password" autocomplete="current-password" required style="padding-right: 4.5rem;" />
+          <button type="button" id="password-toggle" class="password-toggle-btn" aria-label="Show password">Show</button>
+        </div>
+        <div id="auth-password-error" class="field-error"></div>
+      </div>
+
+      <button type="submit" id="auth-submit-btn" class="btn-pill btn-pill--dark" style="width: 100%; margin-top: 0.4rem;">Sign In</button>
+    </form>
+  </section>
+
+  <!-- Stores Modal -->
+  <section id="stores-modal" class="center-modal center-modal--wide" role="dialog" aria-modal="true" aria-labelledby="stores-modal-title">
+    <div class="modal-head">
+      <div>
+        <span class="modal-eyebrow">Visit Us</span>
+        <h2 id="stores-modal-title">Paji's Cafe Locations</h2>
+      </div>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Close stores">✕</button>
+    </div>
+    <div id="stores-list" class="stores-list"></div>
+  </section>
+
+  <!-- First-Visit Cookie Consent Banner -->
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie preferences">
+    <h3>Your privacy at Paji's Cafe</h3>
+    <p>We use essential cookies to keep your order bag and preferences working smoothly. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-accept-all" class="cookie-btn cookie-btn--primary">Accept All</button>
+      <button type="button" id="cookie-essential" class="cookie-btn">Essential Only</button>
+      <button type="button" id="cookie-manage" class="cookie-btn">Manage Preferences</button>
+    </div>
+    <div id="cookie-prefs" class="cookie-prefs">
+      <label class="cookie-toggle">
+        <span>Essential (Always active)</span>
+        <input type="checkbox" checked disabled />
+      </label>
+      <label class="cookie-toggle">
+        <span>Site Analytics</span>
+        <input id="pref-analytics" type="checkbox" checked />
+      </label>
+      <label class="cookie-toggle">
+        <span>Seasonal Menu Offers</span>
+        <input id="pref-marketing" type="checkbox" />
+      </label>
+      <button type="button" id="cookie-save-prefs" class="cookie-btn cookie-btn--primary" style="align-self:flex-start;margin-top:0.25rem;">Save Preferences</button>
+    </div>
+  </aside>
+
+  <script src="js/data.js?v=6"></script>
+  <script src="js/scroll-stage.js?v=6"></script>
+  <script src="js/interactions.js?v=6"></script>
+</body>
+</html>

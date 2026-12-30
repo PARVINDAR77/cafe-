@@ -1,0 +1,10 @@
+# Keep dev tooling, docs, and reference media off public Vercel CDN
+scripts/
+docs/
+AGENTS.md
+README.md
+2cd46df4327c1ddf3f3b4f2f2b217202_720w.mp4
+assets/raw/
+assets/sprites/
+.git/
+.gitignore
