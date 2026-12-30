@@ -223,24 +223,25 @@
     const vw = document.documentElement.clientWidth;
 
     if (vw <= 1024) {
-      // On tablet & mobile, hero waffle is shifted left by -20.26% so it sits dead-center in lower band!
+      // On tablet & mobile, hero waffle is shifted left by -20.26% & scaled up so it fills the lower stage boldly
       const cw = canvas.offsetWidth || 360;
-      const mobileHeroShiftX = -Math.round((HERO_WAFFLE_CX - 0.5) * cw);
+      const mobileHeroScale = vw <= 640 ? 1.28 : 1.14;
+      const mobileHeroShiftX = -Math.round((HERO_WAFFLE_CX - 0.5) * cw * mobileHeroScale);
       const prevTransform = canvas.style.transform;
-      canvas.style.transform = `translate3d(${mobileHeroShiftX}px, 0, 0) scale(1.08)`;
+      canvas.style.transform = `translate3d(${mobileHeroShiftX}px, 0, 0) scale(${mobileHeroScale})`;
 
       const cRect = canvas.getBoundingClientRect();
       const hRect = heroSection.getBoundingClientRect();
       const scrollOffset = window.scrollY;
       const ringCenterX = (cRect.left - hRect.left) + cRect.width * HERO_WAFFLE_CX;
       const ringCenterY = (cRect.top - (hRect.top + scrollOffset)) + scrollOffset + cRect.height * HERO_WAFFLE_CY;
-      const ringSize = Math.round(cRect.width * HERO_WAFFLE_SPAN_W * 1.24);
+      const ringSize = Math.round(cRect.width * HERO_WAFFLE_SPAN_W * 1.26);
 
       canvas.style.transform = prevTransform;
       heroRing.style.left = `${Math.round(ringCenterX)}px`;
       heroRing.style.top = `${Math.round(ringCenterY)}px`;
       heroRing.style.width = `${ringSize}px`;
-      heroRing.style.opacity = '0.78';
+      heroRing.style.opacity = '0.92';
       return;
     }
 
@@ -329,8 +330,9 @@
       // for frame_001's 70.26% X centroid, smoothly easing to 0 by Frame 20!
       const cw = canvas.offsetWidth || 360;
       const smoothHero = smoothstep(1 - currentFrameFloat / 20);
-      const mobileShiftX = -smoothHero * (HERO_WAFFLE_CX - 0.5) * cw;
-      const mobileScale = 1 + smoothHero * 0.08;
+      const targetHeroScale = vw <= 640 ? 1.28 : 1.14;
+      const mobileScale = 1 + smoothHero * (targetHeroScale - 1);
+      const mobileShiftX = -smoothHero * (HERO_WAFFLE_CX - 0.5) * cw * mobileScale;
       canvas.style.transform = `translate3d(${mobileShiftX.toFixed(1)}px, 0, 0) scale(${mobileScale.toFixed(3)})`;
 
       // Reset any desktop inline parallax transforms cleanly on mobile/tablet

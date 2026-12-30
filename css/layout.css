@@ -532,15 +532,52 @@ button {
 
 @media (max-width: 640px) {
   .waffle-stage-layer {
-    padding-bottom: 1.5rem;
+    padding-bottom: 3.5rem;
   }
 
   #waffle-stage {
-    width: min(420px, 94vw, calc(42vh * 4 / 3));
+    width: min(480px, 98vw, calc(49vh * 4 / 3));
+  }
+
+  .site-footer {
+    padding: 2.75rem 0 5rem;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 1.25rem;
+    padding-bottom: 2rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    margin-top: 0.65rem;
+    max-width: 38ch;
+  }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .footer-col ul {
+    gap: 0.45rem;
+  }
+
+  .footer-col a,
+  .footer-col button {
+    font-size: 0.85rem;
+  }
+
+  .footer-bottom {
+    padding-top: 1.25rem;
+    font-size: 0.78rem;
   }
 
   .nav-inner {

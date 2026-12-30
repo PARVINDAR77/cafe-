@@ -524,14 +524,27 @@
     padding-bottom: 46vh;
   }
 
+  #hero.chapter {
+    padding-top: calc(var(--nav-height) + 2.25rem);
+    padding-bottom: 50vh;
+  }
+
+  #hero .chapter-copy {
+    text-align: center;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
   .eyebrow {
     font-size: 0.7rem;
     margin-bottom: 0.65rem;
   }
 
   .chapter-title--hero {
-    font-size: clamp(2.4rem, 11vw, 3.2rem);
-    margin-bottom: 1rem;
+    font-size: clamp(2.85rem, 13vw, 3.65rem);
+    margin-bottom: 1.2rem;
   }
 
   .chapter-title {
